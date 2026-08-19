@@ -3,18 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aluminium OS</title>
+    <title>Aluminium OS - Material 3</title>
+
+    <!-- Google Material Symbols & Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+
     <style>
         :root {
-            --bg-base: #0f172a;
-            --surface-glass: rgba(30, 41, 59, 0.7);
-            --surface-border: rgba(255, 255, 255, 0.1);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-silver: #cbd5e1;
-            --accent-glow: rgba(203, 213, 225, 0.15);
-            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-mono: "SF Mono", "Roboto Mono", Consolas, monospace;
+            /* Material 3 Tonal Palette - Blue Dynamic Theme */
+            --md-sys-color-primary: #a8c7fa;
+            --md-sys-color-on-primary: #003062;
+            --md-sys-color-primary-container: #00468a;
+            --md-sys-color-on-primary-container: #d6e3ff;
+            
+            --md-sys-color-surface: #0f141c;
+            --md-sys-color-surface-dim: #0b0f15;
+            --md-sys-color-surface-bright: #353942;
+            --md-sys-color-surface-container-lowest: #0a0e14;
+            --md-sys-color-surface-container-low: #171c24;
+            --md-sys-color-surface-container: #1b2028;
+            --md-sys-color-surface-container-high: #262a33;
+            --md-sys-color-surface-container-highest: #31353e;
+
+            --md-sys-color-on-surface: #e1e2e8;
+            --md-sys-color-on-surface-variant: #c4c6d0;
+            --md-sys-color-outline: #8e9099;
+            --md-sys-color-outline-variant: #44474f;
+
+            /* M3 Shape System */
+            --md-shape-corner-xs: 4px;
+            --md-shape-corner-s: 8px;
+            --md-shape-corner-m: 12px;
+            --md-shape-corner-l: 16px;
+            --md-shape-corner-xl: 28px;
+            --md-shape-corner-full: 9999px;
+
+            /* Typography */
+            --md-sys-typescale-body-font: 'Roboto', sans-serif;
+            --md-sys-typescale-mono-font: 'Roboto Mono', monospace;
         }
 
         * {
@@ -28,12 +55,28 @@
             width: 100vw;
             height: 100vh;
             overflow: hidden;
-            background-color: var(--bg-base);
-            font-family: var(--font-main);
-            color: var(--text-primary);
+            background-color: var(--md-sys-color-surface);
+            font-family: var(--md-sys-typescale-body-font);
+            color: var(--md-sys-color-on-surface);
         }
 
-        /* Screen Manager */
+        /* Material Symbols Utility Class */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Screen Controller */
         .screen {
             position: absolute;
             inset: 0;
@@ -45,110 +88,142 @@
             display: flex;
         }
 
-        /* 1. GRUB Screen */
+        /* --- 1. GRUB Screen --- */
         #grub-screen {
-            background-color: #000;
-            color: #aaa;
-            font-family: var(--font-mono);
+            background-color: #000000;
+            color: var(--md-sys-color-on-surface-variant);
+            font-family: var(--md-sys-typescale-mono-font);
             padding: 40px;
             font-size: 14px;
         }
 
         .grub-header {
             text-align: center;
-            margin-bottom: 30px;
-            color: #fff;
+            margin-bottom: 24px;
+            color: #ffffff;
+            font-weight: 500;
         }
 
-        .grub-box {
-            border: 1px solid #aaa;
-            padding: 10px;
-            max-width: 800px;
+        .grub-card {
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-shape-corner-s);
+            padding: 16px;
+            max-width: 720px;
             margin: 0 auto;
             width: 100%;
+            background-color: #05080c;
         }
 
         .grub-entry {
-            padding: 6px 12px;
-            margin: 2px 0;
+            padding: 10px 16px;
+            border-radius: var(--md-shape-corner-xs);
+            margin: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .grub-entry.selected {
-            background-color: #aaa;
-            color: #000;
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
         }
 
         .grub-footer {
-            max-width: 800px;
-            margin: 30px auto 0;
+            max-width: 720px;
+            margin: 24px auto 0;
             font-size: 12px;
             line-height: 1.6;
+            color: var(--md-sys-color-outline);
         }
 
-        /* 2. Boot Screen */
+        /* --- 2. Boot Screen --- */
         #boot-screen {
-            background-color: #050505;
+            background-color: var(--md-sys-color-surface-dim);
             justify-content: center;
             align-items: center;
-            gap: 24px;
+            gap: 32px;
         }
 
-        .logo-container {
-            width: 90px;
-            height: 90px;
-            background: linear-gradient(135deg, #e2e8f0 0%, #64748b 100%);
-            border-radius: 22px;
+        .m3-brand-container {
+            width: 100px;
+            height: 100px;
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-radius: var(--md-shape-corner-xl);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 38px;
-            color: #0f172a;
-            box-shadow: 0 0 40px var(--accent-glow);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
-        .spinner {
-            width: 24px;
-            height: 24px;
-            border: 2px solid var(--surface-border);
-            border-top-color: var(--accent-silver);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+        .m3-brand-container .material-symbols-outlined {
+            font-size: 56px;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* 3. OS Desktop Environment */
-        #desktop-screen {
-            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+        .m3-progress-indicator {
+            width: 160px;
+            height: 4px;
+            background-color: var(--md-sys-color-surface-container-highest);
+            border-radius: var(--md-shape-corner-full);
+            overflow: hidden;
             position: relative;
         }
 
-        /* Top Status Bar */
-        .top-bar {
-            height: 32px;
-            background: var(--surface-glass);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--surface-border);
+        .m3-progress-indicator::after {
+            content: '';
+            position: absolute;
+            left: -50%;
+            height: 100%;
+            width: 50%;
+            background-color: var(--md-sys-color-primary);
+            border-radius: var(--md-shape-corner-full);
+            animation: m3-indeterminate 1.5s infinite ease-in-out;
+        }
+
+        @keyframes m3-indeterminate {
+            0% { left: -50%; width: 30%; }
+            50% { left: 30%; width: 60%; }
+            100% { left: 100%; width: 10%; }
+        }
+
+        /* --- 3. Desktop Environment --- */
+        #desktop-screen {
+            background: linear-gradient(135deg, #0d131a 0%, #17212e 100%);
+            position: relative;
+        }
+
+        /* Material 3 Top Status Bar */
+        .m3-top-app-bar {
+            height: 40px;
+            background-color: var(--md-sys-color-surface-container-low);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 16px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             z-index: 10;
         }
 
-        .top-bar-left, .top-bar-right {
+        .bar-section {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
         }
 
-        /* Main Desktop Canvas */
-        .desktop-area {
+        .brand-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--md-sys-color-primary);
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: var(--md-shape-corner-s);
+        }
+
+        /* Desktop Canvas & Grid */
+        .desktop-canvas {
             flex: 1;
             padding: 24px;
             display: flex;
@@ -158,130 +233,154 @@
             flex-wrap: wrap;
         }
 
-        .desktop-icon {
-            width: 80px;
+        .m3-app-icon {
+            width: 88px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
             cursor: pointer;
             padding: 8px;
-            border-radius: 8px;
-            transition: background 0.2s;
+            border-radius: var(--md-shape-corner-m);
+            transition: background-color 0.2s;
         }
 
-        .desktop-icon:hover {
-            background: rgba(255, 255, 255, 0.05);
+        .m3-app-icon:hover {
+            background-color: var(--md-sys-color-surface-container-high);
         }
 
-        .icon-box {
-            width: 48px;
-            height: 48px;
-            background: var(--surface-glass);
-            border: 1px solid var(--surface-border);
-            border-radius: 12px;
+        .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background-color: var(--md-sys-color-surface-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-shape-corner-l);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            color: var(--md-sys-color-primary);
+            transition: transform 0.2s, background-color 0.2s;
         }
 
-        .icon-label {
+        .m3-app-icon:hover .icon-wrapper {
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            transform: scale(1.05);
+        }
+
+        .app-label {
             font-size: 12px;
             text-align: center;
-            color: var(--text-secondary);
+            color: var(--md-sys-color-on-surface);
+            font-weight: 500;
         }
 
-        /* Window Component */
-        .window {
+        /* Material 3 Window Surface */
+        .m3-window {
             position: absolute;
-            top: 100px;
-            left: 200px;
-            width: 600px;
-            height: 380px;
-            background: var(--surface-glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--surface-border);
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            top: 80px;
+            left: 180px;
+            width: 640px;
+            height: 400px;
+            background-color: var(--md-sys-color-surface-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-shape-corner-xl);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        .window-header {
-            height: 38px;
-            background: rgba(255, 255, 255, 0.03);
-            border-bottom: 1px solid var(--surface-border);
+        .m3-window-header {
+            height: 48px;
+            background-color: var(--md-sys-color-surface-container-high);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 12px;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
         }
 
-        .window-title {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .window-controls {
+        .window-title-group {
             display: flex;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
+            color: var(--md-sys-color-on-surface);
+            font-size: 14px;
+            font-weight: 500;
         }
 
-        .control-btn {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--surface-border);
+        .window-actions {
+            display: flex;
+            gap: 4px;
         }
 
-        .window-body {
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--md-shape-corner-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--md-sys-color-on-surface-variant);
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background-color: var(--md-sys-color-surface-container-highest);
+        }
+
+        .m3-window-body {
             flex: 1;
             padding: 20px;
-            font-family: var(--font-mono);
+            font-family: var(--md-sys-typescale-mono-font);
             font-size: 13px;
-            color: var(--text-secondary);
+            color: var(--md-sys-color-on-surface-variant);
+            background-color: var(--md-sys-color-surface-container-lowest);
             overflow-y: auto;
+            line-height: 1.6;
         }
 
-        /* Bottom Dock */
-        .dock-container {
+        /* Material 3 Bottom Navigation Bar / Dock */
+        .dock-wrapper {
             position: absolute;
-            bottom: 16px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
         }
 
-        .dock {
-            height: 56px;
-            background: var(--surface-glass);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--surface-border);
-            border-radius: 18px;
-            padding: 0 12px;
+        .m3-navigation-bar {
+            height: 64px;
+            background-color: var(--md-sys-color-surface-container-low);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-shape-corner-full);
+            padding: 0 16px;
             display: flex;
             align-items: center;
             gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
-        .dock-item {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.05);
+        .nav-item {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--md-shape-corner-full);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            color: var(--md-sys-color-on-surface-variant);
             cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
+            transition: background-color 0.2s, color 0.2s;
         }
 
-        .dock-item:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.1);
+        .nav-item:hover {
+            background-color: var(--md-sys-color-surface-container-highest);
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .nav-item.active {
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
         }
     </style>
 </head>
@@ -290,79 +389,128 @@
     <!-- 1. GRUB Bootloader Screen -->
     <div id="grub-screen" class="screen active">
         <div class="grub-header">
-            GNU GRUB version 2.06
+            GNU GRUB version 2.12
         </div>
-        <div class="grub-box">
-            <div class="grub-entry selected">Aluminium OS (Kernel 6.8.0-al1-x86_64)</div>
-            <div class="grub-entry">Aluminium OS (Recovery Mode)</div>
-            <div class="grub-entry">Memory Test (memtest86+)</div>
+        <div class="grub-card">
+            <div class="grub-entry selected">
+                <span class="material-symbols-outlined">terminal</span>
+                <span>Aluminium OS (Kernel 6.8.0-al1-x86_64)</span>
+            </div>
+            <div class="grub-entry">
+                <span class="material-symbols-outlined">build</span>
+                <span>Aluminium OS (Recovery Mode)</span>
+            </div>
+            <div class="grub-entry">
+                <span class="material-symbols-outlined">memory</span>
+                <span>Memory Test (memtest86+)</span>
+            </div>
         </div>
         <div class="grub-footer">
-            Use the ^ and v keys to select which entry is highlighted.<br>
-            Press enter to boot the selected OS, 'e' to edit the commands before booting or 'c' for a command-line.<br><br>
+            Use the ↑ and ↓ keys to select which entry is highlighted.<br>
+            Press Enter to boot the selected OS, 'e' to edit commands, or 'c' for a command-line.<br><br>
             <span id="grub-timer">Automatic boot in 3 seconds...</span>
         </div>
     </div>
 
     <!-- 2. Booting Screen -->
     <div id="boot-screen" class="screen">
-        <div class="logo-container">Al</div>
-        <div class="spinner"></div>
+        <div class="m3-brand-container">
+            <span class="material-symbols-outlined">view_in_ar</span>
+        </div>
+        <div class="m3-progress-indicator"></div>
     </div>
 
-    <!-- 3. Main Desktop Screen -->
+    <!-- 3. Desktop Screen -->
     <div id="desktop-screen" class="screen">
-        <div class="top-bar">
-            <div class="top-bar-left">
-                <span><strong>Aluminium OS</strong></span>
+        <!-- Top App Bar -->
+        <div class="m3-top-app-bar">
+            <div class="bar-section">
+                <div class="brand-chip">
+                    <span class="material-symbols-outlined">view_in_ar</span>
+                    <span>Aluminium OS</span>
+                </div>
                 <span>System</span>
-                <span>View</span>
+                <span>Applications</span>
             </div>
-            <div class="top-bar-right">
+            <div class="bar-section">
+                <span class="material-symbols-outlined" style="font-size: 18px;">wifi</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;">battery_full</span>
                 <span id="clock">00:00</span>
             </div>
         </div>
 
-        <div class="desktop-area">
-            <div class="desktop-icon">
-                <div class="icon-box">📁</div>
-                <div class="icon-label">System</div>
+        <!-- Main Workspace -->
+        <div class="desktop-canvas">
+            <div class="m3-app-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">folder</span>
+                </div>
+                <div class="app-label">Files</div>
             </div>
-            <div class="desktop-icon">
-                <div class="icon-box">⚡</div>
-                <div class="icon-label">Terminal</div>
+            <div class="m3-app-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <div class="app-label">Terminal</div>
+            </div>
+            <div class="m3-app-icon">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-outlined">settings</span>
+                </div>
+                <div class="app-label">Settings</div>
             </div>
         </div>
 
-        <div class="window">
-            <div class="window-header">
-                <span class="window-title">system_status.log</span>
-                <div class="window-controls">
-                    <div class="control-btn"></div>
-                    <div class="control-btn"></div>
-                    <div class="control-btn"></div>
+        <!-- Terminal Window -->
+        <div class="m3-window">
+            <div class="m3-window-header">
+                <div class="window-title-group">
+                    <span class="material-symbols-outlined" style="font-size: 18px; color: var(--md-sys-color-primary);">terminal</span>
+                    <span>system_init.log</span>
+                </div>
+                <div class="window-actions">
+                    <div class="action-btn">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">minimize</span>
+                    </div>
+                    <div class="action-btn">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">check_box_outline_blank</span>
+                    </div>
+                    <div class="action-btn">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+                    </div>
                 </div>
             </div>
-            <div class="window-body">
-                [  0.000000] Initializing Aluminium Kernel Architecture...<br>
-                [  0.124512] Memory Initialization Complete: 16384MB Allocated.<br>
-                [  0.451201] Loading User Space Environment...<br>
-                [  0.891230] Desktop Services Started Successfully.<br>
-                [  1.002145] Ready.
+            <div class="m3-window-body">
+                [  0.000000] Initializing Aluminium OS Material 3 Kernel...<br>
+                [  0.110242] Loading Material You Color Tokens (Palette: Blue)...<br>
+                [  0.341200] Display Driver Initialized: Wayland Session Active.<br>
+                [  0.589123] Material Symbols Engine Attached.<br>
+                [  0.891230] Desktop Environment Loaded Successfully.<br>
+                [  1.000000] System Ready.
             </div>
         </div>
 
-        <div class="dock-container">
-            <div class="dock">
-                <div class="dock-item">🖥️</div>
-                <div class="dock-item">📂</div>
-                <div class="dock-item">⚙️</div>
+        <!-- Material 3 Dock Navigation Bar -->
+        <div class="dock-wrapper">
+            <div class="m3-navigation-bar">
+                <div class="nav-item active">
+                    <span class="material-symbols-outlined">grid_view</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">folder</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">terminal</span>
+                </div>
+                <div class="nav-item">
+                    <span class="material-symbols-outlined">settings</span>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // State Machine Manager
+        // Screen Switcher Logic
         const screens = {
             grub: document.getElementById('grub-screen'),
             boot: document.getElementById('boot-screen'),
@@ -374,7 +522,7 @@
             activeScreen.classList.add('active');
         }
 
-        // Boot Flow Sequence
+        // GRUB Countdown
         let timerSeconds = 3;
         const timerElement = document.getElementById('grub-timer');
 
@@ -391,14 +539,13 @@
         function startBootSequence() {
             setScreen(screens.boot);
             
-            // Simulate system startup delay
             setTimeout(() => {
                 setScreen(screens.desktop);
                 startClock();
-            }, 2500);
+            }, 2000);
         }
 
-        // Desktop Utilities
+        // System Clock
         function startClock() {
             const clockElement = document.getElementById('clock');
             function updateTime() {
