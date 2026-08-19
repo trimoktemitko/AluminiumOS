@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluminium OS</title>
+    <style>
+        :root {
+            --bg-base: #0f172a;
+            --surface-glass: rgba(30, 41, 59, 0.7);
+            --surface-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-silver: #cbd5e1;
+            --accent-glow: rgba(203, 213, 225, 0.15);
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SF Mono", "Roboto Mono", Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-base);
+            font-family: var(--font-main);
+            color: var(--text-primary);
+        }
+
+        /* Screen Manager */
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* 1. GRUB Screen */
+        #grub-screen {
+            background-color: #000;
+            color: #aaa;
+            font-family: var(--font-mono);
+            padding: 40px;
+            font-size: 14px;
+        }
+
+        .grub-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .grub-box {
+            border: 1px solid #aaa;
+            padding: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .grub-entry {
+            padding: 6px 12px;
+            margin: 2px 0;
+        }
+
+        .grub-entry.selected {
+            background-color: #aaa;
+            color: #000;
+        }
+
+        .grub-footer {
+            max-width: 800px;
+            margin: 30px auto 0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* 2. Boot Screen */
+        #boot-screen {
+            background-color: #050505;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo-container {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #64748b 100%);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 38px;
+            color: #0f172a;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--surface-border);
+            border-top-color: var(--accent-silver);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 3. OS Desktop Environment */
+        #desktop-screen {
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+            position: relative;
+        }
+
+        /* Top Status Bar */
+        .top-bar {
+            height: 32px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 10;
+        }
+
+        .top-bar-left, .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Main Desktop Canvas */
+        .desktop-area {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .desktop-icon {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .desktop-icon:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: var(--surface-glass);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .icon-label {
+            font-size: 12px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Window Component */
+        .window {
+            position: absolute;
+            top: 100px;
+            left: 200px;
+            width: 600px;
+            height: 380px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .window-header {
+            height: 38px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+        }
+
+        .window-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .control-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--surface-border);
+        }
+
+        .window-body {
+            flex: 1;
+            padding: 20px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-secondary);
+            overflow-y: auto;
+        }
+
+        /* Bottom Dock */
+        .dock-container {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dock {
+            height: 56px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dock-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .dock-item:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. GRUB Bootloader Screen -->
+    <div id="grub-screen" class="screen active">
+        <div class="grub-header">
+            GNU GRUB version 2.06
+        </div>
+        <div class="grub-box">
+            <div class="grub-entry selected">Aluminium OS (Kernel 6.8.0-al1-x86_64)</div>
+            <div class="grub-entry">Aluminium OS (Recovery Mode)</div>
+            <div class="grub-entry">Memory Test (memtest86+)</div>
+        </div>
+        <div class="grub-footer">
+            Use the ^ and v keys to select which entry is highlighted.<br>
+            Press enter to boot the selected OS, 'e' to edit the commands before booting or 'c' for a command-line.<br><br>
+            <span id="grub-timer">Automatic boot in 3 seconds...</span>
+        </div>
+    </div>
+
+    <!-- 2. Booting Screen -->
+    <div id="boot-screen" class="screen">
+        <div class="logo-container">Al</div>
+        <div class="spinner"></div>
+    </div>
+
+    <!-- 3. Main Desktop Screen -->
+    <div id="desktop-screen" class="screen">
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <span><strong>Aluminium OS</strong></span>
+                <span>System</span>
+                <span>View</span>
+            </div>
+            <div class="top-bar-right">
+                <span id="clock">00:00</span>
+            </div>
+        </div>
+
+        <div class="desktop-area">
+            <div class="desktop-icon">
+                <div class="icon-box">📁</div>
+                <div class="icon-label">System</div>
+            </div>
+            <div class="desktop-icon">
+                <div class="icon-box">⚡</div>
+                <div class="icon-label">Terminal</div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-header">
+                <span class="window-title">system_status.log</span>
+                <div class="window-controls">
+                    <div class="control-btn"></div>
+                    <div class="control-btn"></div>
+                    <div class="control-btn"></div>
+                </div>
+            </div>
+            <div class="window-body">
+                [  0.000000] Initializing Aluminium Kernel Architecture...<br>
+                [  0.124512] Memory Initialization Complete: 16384MB Allocated.<br>
+                [  0.451201] Loading User Space Environment...<br>
+                [  0.891230] Desktop Services Started Successfully.<br>
+                [  1.002145] Ready.
+            </div>
+        </div>
+
+        <div class="dock-container">
+            <div class="dock">
+                <div class="dock-item">🖥️</div>
+                <div class="dock-item">📂</div>
+                <div class="dock-item">⚙️</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Machine Manager
+        const screens = {
+            grub: document.getElementById('grub-screen'),
+            boot: document.getElementById('boot-screen'),
+            desktop: document.getElementById('desktop-screen')
+        };
+
+        function setScreen(activeScreen) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            activeScreen.classList.add('active');
+        }
+
+        // Boot Flow Sequence
+        let timerSeconds = 3;
+        const timerElement = document.getElementById('grub-timer');
+
+        const countdown = setInterval(() => {
+            timerSeconds--;
+            if (timerSeconds > 0) {
+                timerElement.textContent = `Automatic boot in ${timerSeconds} seconds...`;
+            } else {
+                clearInterval(countdown);
+                startBootSequence();
+            }
+        }, 1000);
+
+        function startBootSequence() {
+            setScreen(screens.boot);
+            
+            // Simulate system startup delay
+            setTimeout(() => {
+                setScreen(screens.desktop);
+                startClock();
+            }, 2500);
+        }
+
+        // Desktop Utilities
+        function startClock() {
+            const clockElement = document.getElementById('clock');
+            function updateTime() {
+                const now = new Date();
+                clockElement.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            updateTime();
+            setInterval(updateTime, 10000);
+        }
+    </script>
+</body>
+</html>
